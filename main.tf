@@ -1,6 +1,6 @@
 # Configure AWS Provider
 provider "aws" {
-    region = var.region
+  region = var.region
 }
 
 # Create VPC
@@ -13,8 +13,8 @@ module "vpc" {
 
   azs = local.availability_zones
 
-  public_subnets  = local.public_subnet_cidrs
-  private_subnets = local.private_subnet_cidrs
+  public_subnets   = local.public_subnet_cidrs
+  private_subnets  = local.private_subnet_cidrs
   database_subnets = local.database_subnet_cidrs
 
 
@@ -58,13 +58,13 @@ module "vpc" {
 module "security_groups" {
   source = "./modules/security-groups"
 
-  vpc_id            = module.vpc.vpc_id
-  vpc_cidr_block    = module.vpc.vpc_cidr_block
-  common_tags       = local.common_tags
+  vpc_id         = module.vpc.vpc_id
+  vpc_cidr_block = module.vpc.vpc_cidr_block
+  common_tags    = local.common_tags
 
-  client_sg_name    = "${local.name_prefix}-client-sg"
-  server_sg_name    = "${local.name_prefix}-app-sg"
-  database_sg_name  = "${local.name_prefix}-db-sg"
+  client_sg_name   = "${local.name_prefix}-client-sg"
+  server_sg_name   = "${local.name_prefix}-app-sg"
+  database_sg_name = "${local.name_prefix}-db-sg"
 }
 
 # Create Load Balancers
@@ -101,7 +101,7 @@ module "server_alb" {
 
 # AWS Key Pair
 resource "aws_key_pair" "ec2_key_pair" {
-  key_name = var.key_name
+  key_name   = var.key_name
   public_key = file(var.key_path)
 }
 
@@ -131,7 +131,7 @@ module "client_asg" {
   instance_type       = local.client_instance_type
   security_group_ids  = [module.security_groups.client_sg_id]
   target_group_arns   = [module.client_alb.target_group_arn]
-  key_name = aws_key_pair.ec2_key_pair.key_name
+  key_name            = aws_key_pair.ec2_key_pair.key_name
 
   min_size         = 1
   max_size         = 4
@@ -152,7 +152,7 @@ module "server_asg" {
   instance_type       = local.server_instance_type
   security_group_ids  = [module.security_groups.server_sg_id]
   target_group_arns   = [module.server_alb.target_group_arn]
-  key_name = aws_key_pair.ec2_key_pair.key_name
+  key_name            = aws_key_pair.ec2_key_pair.key_name
 
   min_size         = 1
   max_size         = 4
@@ -180,22 +180,22 @@ resource "random_password" "rds_master_password" {
 module "rds" {
   source = "./modules/rds"
 
-  identifier             = "${local.environment}-mysql"
-  engine                 = "mysql"
-  engine_version         = "8.0"
-  instance_class         = "db.t3.micro"
-  allocated_storage      = 20
-  multi_az               = local.multi_az
-  db_name                = "appdb"
-  username               = "admin"
-  password               = var.rds_password != "" ? var.rds_password : random_password.rds_master_password[0].result
+  identifier        = "${local.environment}-mysql"
+  engine            = "mysql"
+  engine_version    = "8.0"
+  instance_class    = "db.t3.micro"
+  allocated_storage = 20
+  multi_az          = local.multi_az
+  db_name           = "appdb"
+  username          = "admin"
+  password          = var.rds_password != "" ? var.rds_password : random_password.rds_master_password[0].result
 
-  db_subnet_group_name   = module.vpc.database_subnet_group_name
-  security_group_ids     = [module.security_groups.database_sg_id]
+  db_subnet_group_name = module.vpc.database_subnet_group_name
+  security_group_ids   = [module.security_groups.database_sg_id]
 
   skip_final_snapshot     = local.skip_final_snapshot
   backup_retention_period = local.backup_retention_period
 
-  environment            = local.environment
-  common_tags            = local.common_tags
+  environment = local.environment
+  common_tags = local.common_tags
 }

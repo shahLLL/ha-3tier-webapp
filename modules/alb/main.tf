@@ -6,7 +6,7 @@ resource "aws_lb" "app_lb" {
   security_groups    = var.security_group_ids
   subnets            = var.subnets
 
-  enable_deletion_protection = var.enable_deletion_protection
+  enable_deletion_protection       = var.enable_deletion_protection
   enable_cross_zone_load_balancing = true
 
   tags = merge(
@@ -25,7 +25,7 @@ resource "aws_lb_target_group" "app_lb_tg" {
   protocol = "HTTP"
   vpc_id   = var.vpc_id
 
-  target_type = "instance"  # or "ip" if using ECS/Fargate
+  target_type = "instance" # or "ip" if using ECS/Fargate
 
   health_check {
     enabled             = true

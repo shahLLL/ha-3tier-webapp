@@ -58,6 +58,7 @@ The following are pre-requistes that are necessary to successfully use this pack
   - [**AWS CLI**](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
   - [**Terraform**](https://developer.hashicorp.com/terraform/install)
   - [**Terraform CLI**](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
+  - [**TFLint**](https://github.com/terraform-linters/tflint)
 
 # Usage 🛠️
 ## Environment
@@ -108,6 +109,28 @@ key_path = "YOUR_KEY_PATH"
 ```
 
 For more information on **ssh-key-gen** please refer to [this](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) article and for more information on the usage of **terraform.tfvars** files, please refer to [this](https://developer.hashicorp.com/terraform/language/values/variables) article.
+
+## Linting
+This project incorporates Linting via the **tflint** package. This is enforced in the CI process during PRs. Linting has the added benefit of:
+- Finding invalid or risky Terraform patterns
+- Enforcing consistency across the project
+- Catching missing provider/version delarations
+- Reducing common mistakes in module and resource configuration
+- Making changes safer as the project grows
+
+In order to install:
+```bash
+# MacOS
+brew install terraform-linters/tap/tflint
+# Windows
+winget install -e --id TerraformLinters
+# Linux
+curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+```
+In order to use:
+```bash
+make lint
+```
 
 ## Deployment
 First clone the repository to a local machine

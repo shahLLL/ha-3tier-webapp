@@ -5,7 +5,7 @@ resource "aws_launch_template" "my_launch_template" {
   instance_type = var.instance_type
 
   vpc_security_group_ids = var.security_group_ids
-  key_name = var.key_name
+  key_name               = var.key_name
 
   tag_specifications {
     resource_type = "instance"
@@ -28,9 +28,9 @@ resource "aws_autoscaling_group" "asg" {
   name                = "${var.name_prefix}-asg"
   vpc_zone_identifier = var.vpc_zone_identifier
 
-  min_size            = var.min_size
-  max_size            = var.max_size
-  desired_capacity    = var.desired_capacity
+  min_size         = var.min_size
+  max_size         = var.max_size
+  desired_capacity = var.desired_capacity
 
   health_check_type         = var.health_check_type
   health_check_grace_period = var.health_check_grace_period
