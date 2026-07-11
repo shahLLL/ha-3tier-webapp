@@ -40,8 +40,8 @@ jobs:
       - name: Terraform fmt
         run: terraform fmt -recursive
 
-      - name: Terraform init (no backend)
-        run: terraform init -backend=false
+      - name: Terraform init (no backend, upgrade providers)
+        run: terraform init -backend=false -upgrade
 
       - name: TFLint init
         run: tflint --init
