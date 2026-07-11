@@ -171,3 +171,5 @@ However please do take note of the following:
 [**LICENSE**](https://github.com/shahLLL/ha-3tier-webapp?tab=Apache-2.0-1-ov-file)
 
 ☕☕☕**CHEERS AND THANK YOU**☕☕☕
+
+👍
