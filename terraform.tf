@@ -1,8 +1,9 @@
 terraform {
   required_providers {
     aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
+      source = "hashicorp/aws"
+      # Intentional failing constraint for testing CI lint failure
+      version = "= 0.0.0"
     }
     random = {
       source  = "hashicorp/random"
